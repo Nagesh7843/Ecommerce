@@ -1,0 +1,543 @@
+{
+  "accounts": [
+    {
+      "username": "admin",
+      "password": "password123",
+      "name": "Admin Merchant",
+      "role": "admin"
+    },
+    {
+      "username": "customer",
+      "password": "password123",
+      "name": "John Doe",
+      "role": "customer"
+    }
+  ],
+  "products": [
+    {
+      "id": "tech-01",
+      "sku": "KB-MECH-01",
+      "name": "Quantum Pro Keyboard",
+      "category": "Electronics",
+      "price": 149.99,
+      "stock": 12,
+      "description": "Wireless mechanical keyboard with tactile switches and customizable RGB lighting.",
+      "image_url": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-02",
+      "sku": "HP-ANC-02",
+      "name": "AeroFit ANC Headphones",
+      "category": "Electronics",
+      "price": 199.99,
+      "stock": 24,
+      "description": "Premium active noise-canceling over-ear wireless headphones with 40h battery life.",
+      "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-01",
+      "sku": "VS-CERAM-01",
+      "name": "Nordic Ceramic Vase",
+      "category": "Home Decor",
+      "price": 45.0,
+      "stock": 30,
+      "description": "Minimalist ceramic flower vase with a textured matte finish and organic curves.",
+      "image_url": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-02",
+      "sku": "LP-SMART-02",
+      "name": "Smart Ambiance Lamp",
+      "category": "Home Decor",
+      "price": 89.99,
+      "stock": 8,
+      "description": "Sleek LED table lamp featuring custom lighting colors, schedule presets, and touch controls.",
+      "image_url": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "wear-01",
+      "sku": "BP-METRO-01",
+      "name": "Metro Voyager Backpack",
+      "category": "Apparel",
+      "price": 79.99,
+      "stock": 15,
+      "description": "Water-resistant laptop backpack designed with anti-theft compartments and USB charging port.",
+      "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "wear-02",
+      "sku": "SW-STEALTH-02",
+      "name": "Chrono Stealth Smartwatch",
+      "category": "Electronics",
+      "price": 249.99,
+      "stock": 5,
+      "description": "Sleek fitness tracking smartwatch displaying heart rate, oxygen levels, sleep stats, and customizable watch faces.",
+      "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-01",
+      "sku": "DO-BAMBOO-01",
+      "name": "Bamboo Desk Organizer",
+      "category": "Office Supplies",
+      "price": 29.99,
+      "stock": 40,
+      "description": "Eco-friendly desktop storage drawer crafted from natural bamboo for pencils, sticky notes, and paperclips.",
+      "image_url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-02",
+      "sku": "JN-LEATH-02",
+      "name": "Minimalist Leather Journal",
+      "category": "Office Supplies",
+      "price": 34.99,
+      "stock": 18,
+      "description": "Handmade refillable leather notebook filled with premium ivory lined paper and secured by a wrap-around strap.",
+      "image_url": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-03",
+      "sku": "KB-NUMPAD-03",
+      "name": "Wireless Mechanical Numpad",
+      "category": "Electronics",
+      "price": 49.99,
+      "stock": 15,
+      "description": "Complementary 21-key mechanical numeric keypad with hot-swappable tactile switches and RGB lighting.",
+      "image_url": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-04",
+      "sku": "MP-RGB-04",
+      "name": "GlowGrid RGB Mousepad",
+      "category": "Electronics",
+      "price": 34.99,
+      "stock": 25,
+      "description": "Extra-large micro-woven cloth gaming mousepad with customized edge RGB lighting.",
+      "image_url": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-05",
+      "sku": "MS-ERGO-05",
+      "name": "Vertical Ergo Mouse",
+      "category": "Electronics",
+      "price": 79.99,
+      "stock": 11,
+      "description": "Ergonomic vertical wireless mouse designed to reduce wrist strain and muscle tension.",
+      "image_url": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-06",
+      "sku": "CH-MULTI-06",
+      "name": "3-in-1 Magnetic Charging Stand",
+      "category": "Electronics",
+      "price": 59.99,
+      "stock": 18,
+      "description": "Multi-device wireless charging stand compatible with phone, smartwatch, and earbud cases.",
+      "image_url": "https://images.unsplash.com/photo-1622445262465-2481c4574875?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-07",
+      "sku": "SP-MINI-07",
+      "name": "Nomad Waterproof Speaker",
+      "category": "Electronics",
+      "price": 69.99,
+      "stock": 35,
+      "description": "IPX7 waterproof portable Bluetooth speaker with deep passive bass radiator and 15h playback.",
+      "image_url": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "tech-08",
+      "sku": "CB-CABLE-08",
+      "name": "Braided USB-C Cable Pack",
+      "category": "Electronics",
+      "price": 19.99,
+      "stock": 50,
+      "description": "Pack of three extra-long double-braided nylon USB-C to USB-C heavy-duty cables.",
+      "image_url": "https://images.unsplash.com/photo-1541660726466-9e8538260481?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-03",
+      "sku": "HL-MOON-03",
+      "name": "Levitating Moon Lamp",
+      "category": "Home Decor",
+      "price": 119.99,
+      "stock": 6,
+      "description": "Magnetic levitating 3D printed moon light that floats and spins silently in mid-air.",
+      "image_url": "https://images.unsplash.com/photo-1532007271951-c487760934ae?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-04",
+      "sku": "VS-GLASS-04",
+      "name": "Amber Ribbed Glass Vase",
+      "category": "Home Decor",
+      "price": 38.0,
+      "stock": 20,
+      "description": "Vintage inspired amber glass flower container with textured ribbed column structure.",
+      "image_url": "https://images.unsplash.com/photo-1581781890184-f3c1d9b3d0bc?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-05",
+      "sku": "CF-COASTER-05",
+      "name": "Terrazzo Coaster Set",
+      "category": "Home Decor",
+      "price": 24.99,
+      "stock": 45,
+      "description": "Set of four hexagonal hand-poured concrete terrazzo coasters with felt backing.",
+      "image_url": "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-06",
+      "sku": "LP-DESK-06",
+      "name": "Brass Banker's Desk Lamp",
+      "category": "Home Decor",
+      "price": 95.0,
+      "stock": 9,
+      "description": "Classic green glass banker's lamp with polished brass body and pull chain.",
+      "image_url": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-07",
+      "sku": "SC-DIFF-07",
+      "name": "Ultrasonic Stone Diffuser",
+      "category": "Home Decor",
+      "price": 55.0,
+      "stock": 21,
+      "description": "Crafted matte ceramic ultrasonic essential oil diffuser with ambient mist timer settings.",
+      "image_url": "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "home-08",
+      "sku": "PL-STAND-08",
+      "name": "Tiered Bamboo Plant Stand",
+      "category": "Home Decor",
+      "price": 49.99,
+      "stock": 14,
+      "description": "Multiple tier natural bamboo flower pot holder shelf for display plants.",
+      "image_url": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "wear-03",
+      "sku": "JK-FIELD-03",
+      "name": "Stealth Utility Field Jacket",
+      "category": "Apparel",
+      "price": 129.99,
+      "stock": 10,
+      "description": "Water-repellent windbreaker field jacket with multiple utility cargo pockets and hood.",
+      "image_url": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "wear-04",
+      "sku": "GL-TOUCH-04",
+      "name": "Merino Tech Gloves",
+      "category": "Apparel",
+      "price": 28.0,
+      "stock": 32,
+      "description": "Superfine merino wool winter gloves with touchscreen compatible index fingertips.",
+      "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "wear-05",
+      "sku": "SC-SILK-05",
+      "name": "Mulberry Silk Scarf",
+      "category": "Apparel",
+      "price": 42.5,
+      "stock": 15,
+      "description": "Premium lightweight 100% mulberry silk scarf featuring modern geo print.",
+      "image_url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "wear-06",
+      "sku": "CS-SLIP-06",
+      "name": "Memory Foam Lounge Slippers",
+      "category": "Apparel",
+      "price": 32.0,
+      "stock": 28,
+      "description": "Cosy indoor slip-on shoes with breathable waffle knit lining and high support memory foam.",
+      "image_url": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-03",
+      "sku": "PL-DESK-03",
+      "name": "Premium Felt Desk Mat",
+      "category": "Office Supplies",
+      "price": 39.99,
+      "stock": 25,
+      "description": "Minimalist desk pad protector crafted from thick wool felt with non-slip cork backing.",
+      "image_url": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-04",
+      "sku": "PN-FOUNT-04",
+      "name": "Titanium Fountain Pen",
+      "category": "Office Supplies",
+      "price": 85.0,
+      "stock": 12,
+      "description": "Precision machined titanium alloy writing pen with fine steel nib and converter.",
+      "image_url": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-05",
+      "sku": "NB-SKETCH-05",
+      "name": "Hardcover Artist Sketchbook",
+      "category": "Office Supplies",
+      "price": 21.99,
+      "stock": 30,
+      "description": "Heavyweight acid-free mixed media paper sketchbook for drawing and ink.",
+      "image_url": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-06",
+      "sku": "OR-CLIP-06",
+      "name": "Magnetic Paperclip Dispenser",
+      "category": "Office Supplies",
+      "price": 14.5,
+      "stock": 40,
+      "description": "Spherical magnetic holder containing 50 gold-toned paperclips for modern desk styling.",
+      "image_url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-07",
+      "sku": "LF-STAND-07",
+      "name": "Aluminum Laptop Riser",
+      "category": "Office Supplies",
+      "price": 45.0,
+      "stock": 16,
+      "description": "Ergonomic angled aluminum stand designed for optimal cooling and screen viewing height.",
+      "image_url": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "office-08",
+      "sku": "OR-TRAY-08",
+      "name": "Leather Document Tray",
+      "category": "Office Supplies",
+      "price": 58.0,
+      "stock": 8,
+      "description": "Stackable desk paper and letter organizer finished in hand-stitched vegan leather.",
+      "image_url": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-1001",
+      "customer_name": "Alice Smith",
+      "date": "2026-02-14T10:15:00Z",
+      "items": [
+        {
+          "product_id": "tech-01",
+          "name": "Quantum Pro Keyboard",
+          "quantity": 1,
+          "price": 149.99
+        },
+        {
+          "product_id": "office-02",
+          "name": "Minimalist Leather Journal",
+          "quantity": 1,
+          "price": 34.99
+        }
+      ],
+      "subtotal": 184.98,
+      "tax": 14.8,
+      "shipping": 9.99,
+      "total": 209.77
+    },
+    {
+      "id": "ORD-1002",
+      "customer_name": "Bob Miller",
+      "date": "2026-02-28T16:45:00Z",
+      "items": [
+        {
+          "product_id": "home-01",
+          "name": "Nordic Ceramic Vase",
+          "quantity": 2,
+          "price": 45.0
+        }
+      ],
+      "subtotal": 90.0,
+      "tax": 7.2,
+      "shipping": 0.0,
+      "total": 97.2
+    },
+    {
+      "id": "ORD-1003",
+      "customer_name": "Charlie Johnson",
+      "date": "2026-03-12T09:30:00Z",
+      "items": [
+        {
+          "product_id": "tech-02",
+          "name": "AeroFit ANC Headphones",
+          "quantity": 1,
+          "price": 199.99
+        },
+        {
+          "product_id": "wear-01",
+          "name": "Metro Voyager Backpack",
+          "quantity": 1,
+          "price": 79.99
+        }
+      ],
+      "subtotal": 279.98,
+      "tax": 22.4,
+      "shipping": 0.0,
+      "total": 302.38
+    },
+    {
+      "id": "ORD-1004",
+      "customer_name": "David Davis",
+      "date": "2026-03-29T14:10:00Z",
+      "items": [
+        {
+          "product_id": "office-01",
+          "name": "Bamboo Desk Organizer",
+          "quantity": 3,
+          "price": 29.99
+        }
+      ],
+      "subtotal": 89.97,
+      "tax": 7.2,
+      "shipping": 5.99,
+      "total": 103.16
+    },
+    {
+      "id": "ORD-1005",
+      "customer_name": "Emma Watson",
+      "date": "2026-04-05T11:20:00Z",
+      "items": [
+        {
+          "product_id": "tech-01",
+          "name": "Quantum Pro Keyboard",
+          "quantity": 1,
+          "price": 149.99
+        },
+        {
+          "product_id": "home-02",
+          "name": "Smart Ambiance Lamp",
+          "quantity": 1,
+          "price": 89.99
+        }
+      ],
+      "subtotal": 239.98,
+      "tax": 19.2,
+      "shipping": 0.0,
+      "total": 259.18
+    },
+    {
+      "id": "ORD-1006",
+      "customer_name": "Frank Castle",
+      "date": "2026-04-20T18:00:00Z",
+      "items": [
+        {
+          "product_id": "wear-02",
+          "name": "Chrono Stealth Smartwatch",
+          "quantity": 1,
+          "price": 249.99
+        }
+      ],
+      "subtotal": 249.99,
+      "tax": 20.0,
+      "shipping": 0.0,
+      "total": 269.99
+    },
+    {
+      "id": "ORD-1007",
+      "customer_name": "Grace Hopper",
+      "date": "2026-05-02T15:35:00Z",
+      "items": [
+        {
+          "product_id": "office-02",
+          "name": "Minimalist Leather Journal",
+          "quantity": 2,
+          "price": 34.99
+        },
+        {
+          "product_id": "home-01",
+          "name": "Nordic Ceramic Vase",
+          "quantity": 1,
+          "price": 45.0
+        }
+      ],
+      "subtotal": 114.98,
+      "tax": 9.2,
+      "shipping": 5.99,
+      "total": 130.17
+    },
+    {
+      "id": "ORD-1008",
+      "customer_name": "Henry Cavill",
+      "date": "2026-05-18T10:00:00Z",
+      "items": [
+        {
+          "product_id": "tech-02",
+          "name": "AeroFit ANC Headphones",
+          "quantity": 2,
+          "price": 199.99
+        }
+      ],
+      "subtotal": 399.98,
+      "tax": 32.0,
+      "shipping": 0.0,
+      "total": 431.98
+    },
+    {
+      "id": "ORD-1009",
+      "customer_name": "Ivy League",
+      "date": "2026-06-03T12:00:00Z",
+      "items": [
+        {
+          "product_id": "wear-01",
+          "name": "Metro Voyager Backpack",
+          "quantity": 2,
+          "price": 79.99
+        }
+      ],
+      "subtotal": 159.98,
+      "tax": 12.8,
+      "shipping": 9.99,
+      "total": 182.77
+    },
+    {
+      "id": "ORD-1010",
+      "customer_name": "Jack Reacher",
+      "date": "2026-06-25T17:15:00Z",
+      "items": [
+        {
+          "product_id": "tech-01",
+          "name": "Quantum Pro Keyboard",
+          "quantity": 1,
+          "price": 149.99
+        },
+        {
+          "product_id": "wear-02",
+          "name": "Chrono Stealth Smartwatch",
+          "quantity": 1,
+          "price": 249.99
+        },
+        {
+          "product_id": "office-01",
+          "name": "Bamboo Desk Organizer",
+          "quantity": 1,
+          "price": 29.99
+        }
+      ],
+      "subtotal": 429.97,
+      "tax": 34.4,
+      "shipping": 0.0,
+      "total": 464.37
+    },
+    {
+      "id": "ORD-1011",
+      "customer_name": "Nagesh Gaikwad",
+      "date": "2026-07-03T17:55:20.727560Z",
+      "items": [
+        {
+          "product_id": "home-07",
+          "name": "Ultrasonic Stone Diffuser",
+          "quantity": 1,
+          "price": 55.0
+        }
+      ],
+      "subtotal": 55.0,
+      "tax": 4.4,
+      "shipping": 9.99,
+      "total": 69.39
+    }
+  ]
+}

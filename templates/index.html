@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Retail - E-Commerce Store & Management</title>
+    <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Header / Navigation -->
+        <header class="main-header">
+            <div class="header-brand">
+                <div class="logo-icon">
+                    <i data-lucide="shopping-bag"></i>
+                </div>
+                <h1>Nexus<span>Retail</span></h1>
+            </div>
+            
+            <nav class="main-nav">
+                <button id="nav-store-btn" class="nav-link active">
+                    <i data-lucide="store"></i> Shop Storefront
+                </button>
+                <button id="nav-admin-btn" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i> Merchant Admin
+                </button>
+            </nav>
+            
+            <div class="header-actions">
+                <!-- User Profile / Auth State -->
+                <div id="auth-section" class="auth-wrapper">
+                    <!-- Guest View -->
+                    <button id="login-trigger-btn" class="btn btn-outline btn-sm">
+                        <i data-lucide="user"></i> Login
+                    </button>
+                    
+                    <!-- Logged In View (Hidden by default) -->
+                    <div id="user-profile-menu" class="user-profile hidden">
+                        <span class="user-badge" id="user-role-badge">Admin</span>
+                        <span class="user-name" id="user-display-name">John Doe</span>
+                        <button id="logout-btn" class="btn-icon" title="Logout">
+                            <i data-lucide="log-out"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Shopping Cart Icon -->
+                <button id="cart-toggle-btn" class="cart-trigger btn btn-primary btn-sm">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Cart</span>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Area -->
+        <main class="workspace-main">
+            
+            <!-- STOREFRONT VIEW -->
+            <section id="storefront-view" class="view-panel active">
+                <div class="store-hero">
+                    <div class="hero-content">
+                        <span class="hero-badge">Summer Collection 2026</span>
+                        <h2>Elevate Your Everyday Essentials</h2>
+                        <p>Curated lifestyle and tech accessories built to blend functionality with modern aesthetics.</p>
+                    </div>
+                </div>
+                
+                <!-- Catalog Filters & Search -->
+                <div class="catalog-controls">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="catalog-search" placeholder="Search products, SKUs...">
+                    </div>
+                    
+                    <div class="category-filters" id="category-filters-container">
+                        <button class="filter-btn active" data-category="all">All Items</button>
+                        <button class="filter-btn" data-category="Electronics">Electronics</button>
+                        <button class="filter-btn" data-category="Home Decor">Home Decor</button>
+                        <button class="filter-btn" data-category="Apparel">Apparel</button>
+                        <button class="filter-btn" data-category="Office Supplies">Office Supplies</button>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="products-grid" id="products-grid-container">
+                    <!-- Dynamic Product Cards Go Here -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading catalog items...</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ADMIN DASHBOARD VIEW -->
+            <section id="admin-view" class="view-panel">
+                
+                <!-- Unauthenticated Admin Message -->
+                <div id="admin-auth-warning" class="admin-warning-card">
+                    <div class="warning-icon">
+                        <i data-lucide="lock"></i>
+                    </div>
+                    <h3>Merchant Dashboard Restricted</h3>
+                    <p>You must be logged in as an administrator to view sales analytics, revenue charts, and inventory controls.</p>
+                    <button id="admin-login-shortcut-btn" class="btn btn-primary">
+                        <i data-lucide="log-in"></i> Login as Admin
+                    </button>
+                </div>
+                
+                <!-- Admin Dashboard Content (Visible to authenticated admins) -->
+                <div id="admin-dashboard-content" class="admin-dashboard hidden">
+                    
+                    <!-- Analytics Grid / KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Total Revenue</span>
+                                <div class="kpi-icon icon-revenue"><i data-lucide="dollar-sign"></i></div>
+                            </div>
+                            <h3 id="kpi-revenue">$0.00</h3>
+                            <p class="kpi-stat text-success"><i data-lucide="trending-up"></i> +12.4% vs last month</p>
+                        </div>
+                        
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Total Orders</span>
+                                <div class="kpi-icon icon-orders"><i data-lucide="shopping-bag"></i></div>
+                            </div>
+                            <h3 id="kpi-orders">0</h3>
+                            <p class="kpi-stat text-success"><i data-lucide="trending-up"></i> +8.2% vs last month</p>
+                        </div>
+                        
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Average Order Value</span>
+                                <div class="kpi-icon icon-aov"><i data-lucide="bar-chart-2"></i></div>
+                            </div>
+                            <h3 id="kpi-aov">$0.00</h3>
+                            <p class="kpi-stat text-neutral"><i data-lucide="minus"></i> Flat trend this month</p>
+                        </div>
+                        
+                        <div class="kpi-card highlight-danger" id="kpi-low-stock-card">
+                            <div class="kpi-header">
+                                <span>Low Stock Items</span>
+                                <div class="kpi-icon icon-stock"><i data-lucide="alert-triangle"></i></div>
+                            </div>
+                            <h3 id="kpi-low-stock">0</h3>
+                            <p class="kpi-stat" id="kpi-low-stock-desc">Items need restocking</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <!-- Revenue / Sales Trend -->
+                        <div class="chart-card span-two-cols">
+                            <div class="chart-header">
+                                <h3>Revenue & Sales Trend</h3>
+                                <span class="chart-subtitle">Monthly sales volume and orders placed</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="revenueTrendChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Category Sales -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Sales by Category</h3>
+                                <span class="chart-subtitle">Revenue distribution across categories</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="categorySalesChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Top Products -->
+                        <div class="chart-card span-three-cols">
+                            <div class="chart-header">
+                                <h3>Top Performing Products</h3>
+                                <span class="chart-subtitle">Top products ranked by sales volume</span>
+                            </div>
+                            <div class="chart-container-horizontal">
+                                <canvas id="topProductsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventory Management Section -->
+                    <div class="inventory-section">
+                        <div class="inventory-header">
+                            <div class="title-wrap">
+                                <h2>Inventory Management</h2>
+                                <p>Monitor stock thresholds, update pricing, and catalog store items.</p>
+                            </div>
+                            <button id="add-product-btn" class="btn btn-primary">
+                                <i data-lucide="plus-circle"></i> Add New Product
+                            </button>
+                        </div>
+                        
+                        <!-- Table Wrapper -->
+                        <div class="table-wrapper">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product Information</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Inventory Stock</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                    <!-- Dynamic rows loaded via app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Nexus Retail. Designed for premium store management and seamless commerce.</p>
+        </footer>
+    </div>
+    
+    <!-- MODALS CONTAINER -->
+    <div id="modal-container" class="modal-overlay hidden">
+        
+        <!-- 1. LOGIN MODAL -->
+        <div id="login-modal" class="modal-card hidden">
+            <div class="modal-header">
+                <h3>Account Login</h3>
+                <button class="modal-close btn-close"><i data-lucide="x"></i></button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required placeholder="e.g. admin or customer">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="password123">
+                </div>
+                
+                <div class="account-hints">
+                    <p><strong>Quick Credentials:</strong></p>
+                    <ul>
+                        <li>Admin: <code class="hint-copy">admin</code> / <code class="hint-copy">password123</code></li>
+                        <li>Customer: <code class="hint-copy">customer</code> / <code class="hint-copy">password123</code></li>
+                    </ul>
+                </div>
+                
+                <div id="login-error" class="form-error hidden"></div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. PRODUCT EDITOR MODAL (Add / Edit) -->
+        <div id="product-editor-modal" class="modal-card hidden">
+            <div class="modal-header">
+                <h3 id="product-editor-title">Add New Product</h3>
+                <button class="modal-close btn-close"><i data-lucide="x"></i></button>
+            </div>
+            <form id="product-form">
+                <input type="hidden" id="edit-product-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" required placeholder="e.g. Wireless Charger Pad">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-sku">SKU Code</label>
+                        <input type="text" id="product-sku" required placeholder="e.g. CH-WIRE-03">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Home Decor">Home Decor</option>
+                            <option value="Apparel">Apparel</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Retail Price ($)</label>
+                        <input type="number" id="product-price" step="0.01" min="0" required placeholder="19.99">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">Stock Qty</label>
+                        <input type="number" id="product-stock" min="0" required placeholder="25">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description" rows="3" placeholder="Describe the product specifications, materials, warranty details..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-image">Image URL</label>
+                    <input type="url" id="product-image" placeholder="Leave empty for generic mock image">
+                </div>
+
+                <div id="product-editor-error" class="form-error hidden"></div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="product-editor-submit-btn">Save Product</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 3. BILLING & CHECKOUT MODAL -->
+        <div id="checkout-modal" class="modal-card modal-large hidden">
+            <div class="modal-header">
+                <h3>Complete Order & Checkout</h3>
+                <button class="modal-close btn-close"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="checkout-split-layout">
+                <!-- Left Column: Invoice Summary -->
+                <div class="checkout-invoice-panel">
+                    <h4>Billing Invoice Details</h4>
+                    <div class="checkout-items-list" id="checkout-items-summary">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div class="invoice-summary-totals">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Estimated Sales Tax (8%)</span>
+                            <span id="checkout-tax">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Standard Shipping</span>
+                            <span id="checkout-shipping">$0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total</span>
+                            <span id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="shipping-info-badge">
+                        <i data-lucide="truck"></i>
+                        <span>Free Shipping applies to all orders over $100!</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Shipping & Payment Info -->
+                <div class="checkout-form-panel">
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="checkout-name">Customer Full Name</label>
+                            <input type="text" id="checkout-name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">Email Address</label>
+                            <input type="email" id="checkout-email" required placeholder="john.doe@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-address">Shipping Address</label>
+                            <input type="text" id="checkout-address" required placeholder="123 Main St, Suite 4B">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-city">City</label>
+                                <input type="text" id="checkout-city" required placeholder="New York">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-zip">ZIP / Postal Code</label>
+                                <input type="text" id="checkout-zip" required placeholder="10001">
+                            </div>
+                        </div>
+
+                        <div class="payment-method-selector">
+                            <label>Payment Method</label>
+                            <div class="payment-options">
+                                <label class="payment-option-card active">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <i data-lucide="credit-card"></i>
+                                    <span>Credit Card</span>
+                                </label>
+                                <label class="payment-option-card">
+                                    <input type="radio" name="payment" value="paypal">
+                                    <i data-lucide="wallet"></i>
+                                    <span>PayPal</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row card-details-row">
+                            <div class="form-group span-two">
+                                <label for="checkout-card-num">Card Number</label>
+                                <input type="text" id="checkout-card-num" placeholder="4111 2222 3333 4444" pattern="[0-9\s]{13,19}">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-card-cvv">CVV</label>
+                                <input type="text" id="checkout-card-cvv" placeholder="123" pattern="[0-9]{3,4}">
+                            </div>
+                        </div>
+
+                        <div id="checkout-error" class="form-error hidden"></div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline modal-cancel">Modify Cart</button>
+                            <button type="submit" class="btn btn-success btn-large">
+                                <i data-lucide="check-circle-2"></i> Submit & Pay
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ORDER CONFIRMATION / RECEIPT MODAL -->
+        <div id="receipt-modal" class="modal-card modal-receipt hidden">
+            <div class="receipt-checkmark">
+                <i data-lucide="check"></i>
+            </div>
+            <h3>Purchase Successful!</h3>
+            <p>Thank you for your order. Your invoice billing is summarized below.</p>
+            
+            <div class="receipt-paper" id="receipt-printable-area">
+                <div class="receipt-header">
+                    <h4>Nexus Retail Invoice</h4>
+                    <span id="receipt-date">July 3, 2026</span>
+                    <strong id="receipt-order-id">ORD-1001</strong>
+                </div>
+                
+                <div class="receipt-bill-to">
+                    <span>Billed To:</span>
+                    <strong id="receipt-customer-name">John Doe</strong>
+                </div>
+
+                <div class="receipt-divider"></div>
+                
+                <div class="receipt-items" id="receipt-items-list">
+                    <!-- Dynamic Receipt Items -->
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <div class="receipt-summary">
+                    <div class="receipt-summary-row">
+                        <span>Subtotal:</span>
+                        <span id="receipt-subtotal">$0.00</span>
+                    </div>
+                    <div class="receipt-summary-row">
+                        <span>Tax (8%):</span>
+                        <span id="receipt-tax">$0.00</span>
+                    </div>
+                    <div class="receipt-summary-row">
+                        <span>Shipping:</span>
+                        <span id="receipt-shipping">$0.00</span>
+                    </div>
+                    <div class="receipt-summary-row grand-total">
+                        <span>Total Billed:</span>
+                        <span id="receipt-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer justify-center">
+                <button id="receipt-close-btn" class="btn btn-primary">Back to Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR: SHOPPING CART SLIDE-OVER -->
+    <div id="cart-sidebar" class="cart-sidebar-overlay hidden">
+        <div class="cart-sidebar-container">
+            <div class="cart-sidebar-header">
+                <h3>Shopping Cart (<span id="cart-sidebar-count">0</span>)</h3>
+                <button id="cart-sidebar-close" class="btn-close-large"><i data-lucide="x"></i></button>
+            </div>
+            
+            <!-- Cart Items Container -->
+            <div class="cart-sidebar-content" id="cart-items-container">
+                <!-- Loaded dynamically -->
+                <div class="cart-empty-state">
+                    <i data-lucide="shopping-cart"></i>
+                    <p>Your shopping cart is empty.</p>
+                    <button id="cart-empty-shop-btn" class="btn btn-primary btn-sm">Explore Products</button>
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="cart-sidebar-footer" id="cart-sidebar-footer">
+                <div class="cart-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <strong id="cart-subtotal-val">$0.00</strong>
+                    </div>
+                    <p class="shipping-disclaimer">Shipping and sales tax computed at checkout.</p>
+                </div>
+                <div class="cart-actions-panel">
+                    <button id="cart-clear-btn" class="btn btn-outline">Clear All</button>
+                    <button id="cart-checkout-btn" class="btn btn-primary">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- Client Application Script -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
